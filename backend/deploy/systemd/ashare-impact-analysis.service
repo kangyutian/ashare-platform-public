@@ -1,0 +1,22 @@
+[Unit]
+Description=Continuously analyze all pending events and infer A-share impacts
+After=network-online.target postgresql.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=ashare
+Group=ashare
+WorkingDirectory=/srv/a-share-platform
+EnvironmentFile=/etc/a-share-platform/platform.env
+ExecStart=/srv/a-share-platform/.venv/bin/python -m app.tasks analyze-all-global
+Environment=PYTHONPATH=/srv/a-share-platform/backend
+Environment=DEEPSEEK_DAILY_CALL_LIMIT=2000
+Environment=DEEPSEEK_ANALYSIS_BATCH_SIZE=20
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+ReadWritePaths=/var/lib/a-share-platform /var/log/a-share-platform
+MemoryMax=350M
+TimeoutStartSec=6h

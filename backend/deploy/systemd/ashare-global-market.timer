@@ -1,0 +1,10 @@
+[Unit]
+Description=Hourly global cross-market snapshot collection
+
+[Timer]
+OnCalendar=*-*-* *:25:00
+Persistent=true
+RandomizedDelaySec=90
+
+[Install]
+WantedBy=timers.target

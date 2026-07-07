@@ -1,0 +1,17 @@
+[Unit]
+Description=Back up A-share research database
+After=postgresql.service
+
+[Service]
+Type=oneshot
+User=ashare
+Group=ashare
+Environment=ASHARE_BACKUP_DIR=/var/lib/a-share-platform/backups
+ExecStart=/srv/a-share-platform/deploy/scripts/backup.sh
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+ReadWritePaths=/var/lib/a-share-platform/backups
+MemoryMax=200M
+TimeoutStartSec=20min

@@ -1,0 +1,117 @@
+server {
+    listen 80 default_server;
+    listen [::]:80 default_server;
+    listen 8443 ssl;
+    listen [::]:8443 ssl;
+    server_name 43.134.126.128 _;
+
+    ssl_certificate /etc/letsencrypt/live/ashare-ip/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/ashare-ip/privkey.pem;
+    ssl_protocols TLSv1.2 TLSv1.3;
+    ssl_session_cache shared:ASHARE_SSL:10m;
+    ssl_session_timeout 1d;
+
+    root /var/www/a-share-platform;
+    index index.html;
+
+    location ^~ /sub/ {
+        alias /var/www/vpn-subscriptions/;
+        default_type text/yaml;
+        autoindex off;
+    }
+
+    location /api/v1/ {
+        proxy_pass http://127.0.0.1:8789;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_connect_timeout 5s;
+        proxy_read_timeout 30s;
+    }
+
+    location /api/auth/ {
+        proxy_pass http://127.0.0.1:8787;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+
+    location /api/tencent/ {
+        proxy_pass https://qt.gtimg.cn/;
+        proxy_ssl_server_name on;
+        proxy_set_header Host qt.gtimg.cn;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+
+    location /api/eastmoney-datacenter/ {
+        proxy_pass https://datacenter-web.eastmoney.com/;
+        proxy_ssl_server_name on;
+        proxy_set_header Host datacenter-web.eastmoney.com;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+
+    location /api/eastmoney/ {
+        proxy_pass https://push2delay.eastmoney.com/;
+        proxy_ssl_server_name on;
+        proxy_set_header Host push2delay.eastmoney.com;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+
+    location /api/eastmoney-news/ {
+        proxy_pass https://np-listapi.eastmoney.com/;
+        proxy_ssl_server_name on;
+        proxy_set_header Host np-listapi.eastmoney.com;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+
+    location /api/eastmoney-report/ {
+        proxy_pass https://reportapi.eastmoney.com/;
+        proxy_ssl_server_name on;
+        proxy_set_header Host reportapi.eastmoney.com;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+
+    location /api/eastmoney-announcement/ {
+        proxy_pass https://np-anotice-stock.eastmoney.com/;
+        proxy_ssl_server_name on;
+        proxy_set_header Host np-anotice-stock.eastmoney.com;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+
+    location /api/eastmoney-f10/ {
+        proxy_pass https://emweb.securities.eastmoney.com/;
+        proxy_ssl_server_name on;
+        proxy_set_header Host emweb.securities.eastmoney.com;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+
+    location /api/sina/ {
+        proxy_pass https://money.finance.sina.com.cn/;
+        proxy_ssl_server_name on;
+        proxy_set_header Host money.finance.sina.com.cn;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
+}

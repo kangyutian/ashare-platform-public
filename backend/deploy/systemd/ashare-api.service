@@ -1,0 +1,23 @@
+[Unit]
+Description=A-share Global Intelligence API
+After=network-online.target postgresql.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=ashare
+Group=ashare
+WorkingDirectory=/srv/a-share-platform
+EnvironmentFile=/etc/a-share-platform/platform.env
+ExecStart=/srv/a-share-platform/.venv/bin/uvicorn app.main:app --app-dir backend --host 127.0.0.1 --port 8789 --workers 1
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+ReadWritePaths=/var/lib/a-share-platform /var/log/a-share-platform
+MemoryMax=350M
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,20 @@
+[Unit]
+Description=Update and review active A-share simulation cohorts
+After=network-online.target postgresql.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=ashare
+Group=ashare
+WorkingDirectory=/srv/a-share-platform
+EnvironmentFile=/etc/a-share-platform/platform.env
+Environment=PYTHONPATH=/srv/a-share-platform/backend
+ExecStart=/srv/a-share-platform/.venv/bin/python -m app.tasks update-simulation
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+ReadWritePaths=/var/lib/a-share-platform /var/log/a-share-platform
+MemoryMax=400M
+TimeoutStartSec=30min

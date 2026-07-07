@@ -1,0 +1,10 @@
+[Unit]
+Description=Daily A-share security master synchronization
+
+[Timer]
+OnCalendar=Mon..Fri *-*-* 07:50:00
+Persistent=true
+RandomizedDelaySec=120
+
+[Install]
+WantedBy=timers.target

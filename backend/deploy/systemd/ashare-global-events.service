@@ -1,0 +1,20 @@
+[Unit]
+Description=Run incremental information collection, market update, clustering and retention cycle
+After=network-online.target postgresql.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=ashare
+Group=ashare
+WorkingDirectory=/srv/a-share-platform
+EnvironmentFile=/etc/a-share-platform/platform.env
+ExecStart=/srv/a-share-platform/.venv/bin/python -m app.tasks collect-incremental-cycle
+Environment=PYTHONPATH=/srv/a-share-platform/backend
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+ReadWritePaths=/var/lib/a-share-platform /var/log/a-share-platform
+MemoryMax=350M
+TimeoutStartSec=45min

@@ -1,0 +1,19 @@
+[Unit]
+Description=Synchronize A-share security master and industry mapping
+After=network-online.target postgresql.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=ashare
+Group=ashare
+WorkingDirectory=/srv/a-share-platform
+EnvironmentFile=/etc/a-share-platform/platform.env
+Environment=PYTHONPATH=/srv/a-share-platform/backend
+ExecStart=/srv/a-share-platform/.venv/bin/python -m app.tasks sync-a-share-master
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+MemoryMax=300M
+TimeoutStartSec=30min

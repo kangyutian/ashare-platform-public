@@ -1,0 +1,10 @@
+[Unit]
+Description=Generate A-share candidate ranking after the 08:30 information cycle
+
+[Timer]
+OnCalendar=Mon..Fri *-*-* 09:20:00
+Persistent=true
+AccuracySec=1min
+
+[Install]
+WantedBy=timers.target

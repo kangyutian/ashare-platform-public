@@ -1,0 +1,19 @@
+[Unit]
+Description=Collect global cross-market snapshots
+After=network-online.target postgresql.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=ashare
+Group=ashare
+WorkingDirectory=/srv/a-share-platform
+EnvironmentFile=/etc/a-share-platform/platform.env
+Environment=PYTHONPATH=/srv/a-share-platform/backend
+ExecStart=/srv/a-share-platform/.venv/bin/python -m app.tasks collect-global-market
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+MemoryMax=250M
+TimeoutStartSec=10min

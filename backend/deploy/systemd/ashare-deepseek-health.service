@@ -1,0 +1,18 @@
+[Unit]
+Description=Validate configured DeepSeek models for A-share platform
+After=network-online.target postgresql.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=ashare
+Group=ashare
+EnvironmentFile=/etc/a-share-platform/platform.env
+WorkingDirectory=/srv/a-share-platform/backend
+ExecStart=/srv/a-share-platform/.venv/bin/python -m app.tasks check-deepseek
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+MemoryMax=200M
+TimeoutStartSec=3min

@@ -1,0 +1,11 @@
+.env
+*.env
+*.db
+*.sqlite
+__pycache__/
+.pytest_cache/
+*.pyc
+node_modules/
+.venv/
+dist-ssr/
+coverage/

@@ -1,0 +1,13 @@
+[Unit]
+Description=Run incremental information cycle four times daily
+
+[Timer]
+OnCalendar=*-*-* 00:00:00
+OnCalendar=*-*-* 08:30:00
+OnCalendar=*-*-* 12:00:00
+OnCalendar=*-*-* 18:00:00
+Persistent=true
+AccuracySec=1min
+
+[Install]
+WantedBy=timers.target

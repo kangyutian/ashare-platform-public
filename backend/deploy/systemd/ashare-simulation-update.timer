@@ -1,0 +1,10 @@
+[Unit]
+Description=Update A-share simulation cohorts after market close
+
+[Timer]
+OnCalendar=Mon..Fri *-*-* 15:20:00
+Persistent=true
+RandomizedDelaySec=60
+
+[Install]
+WantedBy=timers.target
